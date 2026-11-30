@@ -65,7 +65,7 @@ class DateTimeControllerTest {
 
         @Test
         void shouldReturnLatestCountryHeadlineWhenRssIsAvailable() {
-                DateTimeController newsController = new DateTimeController(url -> """
+                DateTimeController newsController = new DateTimeController((url, acceptLanguage) -> """
                                 <rss>
                                     <channel>
                                         <item>
@@ -75,7 +75,7 @@ class DateTimeControllerTest {
                                 </rss>
                                 """);
 
-                DateTimeController.NewsHeadlineResponse response = newsController.getCountryNews("Japan");
+                DateTimeController.NewsHeadlineResponse response = newsController.getCountryNews("Japan", "ja", "日本");
 
                 assertThat(response.country()).isEqualTo("Japan");
                 assertThat(response.headline()).isEqualTo("Japan PM announces major economic package");
@@ -84,11 +84,11 @@ class DateTimeControllerTest {
 
         @Test
         void shouldMarkHeadlineUnavailableWhenRssFails() {
-                DateTimeController newsController = new DateTimeController(url -> {
+            DateTimeController newsController = new DateTimeController((url, acceptLanguage) -> {
                         throw new RuntimeException("feed unavailable");
                 });
 
-                DateTimeController.NewsHeadlineResponse response = newsController.getCountryNews("India");
+                DateTimeController.NewsHeadlineResponse response = newsController.getCountryNews("India", "hi", "भारत");
 
                 assertThat(response.country()).isEqualTo("India");
                 assertThat(response.headline()).isBlank();

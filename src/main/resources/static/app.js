@@ -64,64 +64,229 @@ const cityCountries = {
     Auckland: "New Zealand"
 };
 
-const countryTriviaFacts = {
-    "United States": [
-        "It has the world's first national park, Yellowstone.",
-        "It has 63 national parks and a huge range of climates.",
-        "The U.S. has the world's largest economy by nominal GDP."
-    ],
-    Mexico: [
-        "Its capital is one of the oldest cities in the Americas.",
-        "Chocolate and chili peppers were both important in ancient Mexican cuisine."
-    ],
-    Brazil: [
-        "It is home to the Amazon rainforest and the longest coastline in South America.",
-        "Brazil has hosted both the Summer Olympics and the FIFA World Cup."
-    ],
-    "United Kingdom": [
-        "It includes four countries: England, Scotland, Wales, and Northern Ireland.",
-        "The UK has a long tradition of pubs, tea breaks, and parliamentary democracy."
-    ],
-    France: [
-        "It has more time zones than any other country in the world.",
-        "France is famous for art museums, cuisine, and historic cathedrals."
-    ],
-    Egypt: [
-        "The Nile River has shaped its civilization for thousands of years.",
-        "Egypt is home to the only surviving ancient wonder of the world: the Great Pyramid of Giza."
-    ],
-    "United Arab Emirates": [
-        "Dubai and Abu Dhabi are part of a federation of seven emirates.",
-        "The UAE is known for modern skylines set beside deep desert heritage."
-    ],
-    India: [
-        "It is the birthplace of yoga and has over 100 languages in daily use.",
-        "India has one of the world's oldest civilizations and a huge variety of cuisines."
-    ],
-    Singapore: [
-        "It is known for its gardens, hawker centres, and efficient public transit.",
-        "Singapore is a city-state with one of the busiest ports in the world."
-    ],
-    China: [
-        "It is home to the Great Wall and one of the world's oldest continuous civilizations.",
-        "China has more than 1,000 UNESCO World Heritage sites across its territory."
-    ],
-    Japan: [
-        "It has a long tradition of seasonal festivals and bullet trains.",
-        "Japan blends ancient temples, modern cities, and volcanic landscapes."
-    ],
-    "South Korea": [
-        "Seoul blends fast-paced innovation with centuries-old palaces.",
-        "South Korea is famous worldwide for K-pop, film, and design."
-    ],
-    Australia: [
-        "It is the only country that is also a continent.",
-        "Australia has coral reefs, rainforests, deserts, and alpine regions all in one country."
-    ],
-    "New Zealand": [
-        "It has more sheep than people and dramatic alpine scenery.",
-        "New Zealand is known for its fjords, mountains, and strong outdoor culture."
-    ]
+const localizedCountryNames = {
+    es: {
+        "United States": "Estados Unidos",
+        Mexico: "México",
+        Brazil: "Brasil",
+        "United Kingdom": "Reino Unido",
+        France: "Francia",
+        Egypt: "Egipto",
+        "United Arab Emirates": "Emiratos Árabes Unidos",
+        India: "India",
+        Singapore: "Singapur",
+        China: "China",
+        Japan: "Japón",
+        "South Korea": "Corea del Sur",
+        Australia: "Australia",
+        "New Zealand": "Nueva Zelanda"
+    },
+    fr: {
+        "United States": "États-Unis",
+        Mexico: "Mexique",
+        Brazil: "Brésil",
+        "United Kingdom": "Royaume-Uni",
+        France: "France",
+        Egypt: "Égypte",
+        "United Arab Emirates": "Émirats arabes unis",
+        India: "Inde",
+        Singapore: "Singapour",
+        China: "Chine",
+        Japan: "Japon",
+        "South Korea": "Corée du Sud",
+        Australia: "Australie",
+        "New Zealand": "Nouvelle-Zélande"
+    },
+    hi: {
+        "United States": "संयुक्त राज्य अमेरिका",
+        Mexico: "मेक्सिको",
+        Brazil: "ब्राज़ील",
+        "United Kingdom": "यूनाइटेड किंगडम",
+        France: "फ्रांस",
+        Egypt: "मिस्र",
+        "United Arab Emirates": "संयुक्त अरब अमीरात",
+        India: "भारत",
+        Singapore: "सिंगापुर",
+        China: "चीन",
+        Japan: "जापान",
+        "South Korea": "दक्षिण कोरिया",
+        Australia: "ऑस्ट्रेलिया",
+        "New Zealand": "न्यूज़ीलैंड"
+    },
+    ja: {
+        "United States": "アメリカ合衆国",
+        Mexico: "メキシコ",
+        Brazil: "ブラジル",
+        "United Kingdom": "イギリス",
+        France: "フランス",
+        Egypt: "エジプト",
+        "United Arab Emirates": "アラブ首長国連邦",
+        India: "インド",
+        Singapore: "シンガポール",
+        China: "中国",
+        Japan: "日本",
+        "South Korea": "韓国",
+        Australia: "オーストラリア",
+        "New Zealand": "ニュージーランド"
+    },
+    ko: {
+        "United States": "미국",
+        Mexico: "멕시코",
+        Brazil: "브라질",
+        "United Kingdom": "영국",
+        France: "프랑스",
+        Egypt: "이집트",
+        "United Arab Emirates": "아랍에미리트",
+        India: "인도",
+        Singapore: "싱가포르",
+        China: "중국",
+        Japan: "일본",
+        "South Korea": "대한민국",
+        Australia: "호주",
+        "New Zealand": "뉴질랜드"
+    }
+};
+
+const countryTriviaFactsByLanguage = {
+    en: {
+        "United States": [
+            "It has the world's first national park, Yellowstone.",
+            "It has 63 national parks and a huge range of climates.",
+            "The U.S. has the world's largest economy by nominal GDP."
+        ],
+        Mexico: [
+            "Its capital is one of the oldest cities in the Americas.",
+            "Chocolate and chili peppers were both important in ancient Mexican cuisine."
+        ],
+        Brazil: [
+            "It is home to the Amazon rainforest and the longest coastline in South America.",
+            "Brazil has hosted both the Summer Olympics and the FIFA World Cup."
+        ],
+        "United Kingdom": [
+            "It includes four countries: England, Scotland, Wales, and Northern Ireland.",
+            "The UK has a long tradition of pubs, tea breaks, and parliamentary democracy."
+        ],
+        France: [
+            "It has more time zones than any other country in the world.",
+            "France is famous for art museums, cuisine, and historic cathedrals."
+        ],
+        Egypt: [
+            "The Nile River has shaped its civilization for thousands of years.",
+            "Egypt is home to the only surviving ancient wonder of the world: the Great Pyramid of Giza."
+        ],
+        "United Arab Emirates": [
+            "Dubai and Abu Dhabi are part of a federation of seven emirates.",
+            "The UAE is known for modern skylines set beside deep desert heritage."
+        ],
+        India: [
+            "It is the birthplace of yoga and has over 100 languages in daily use.",
+            "India has one of the world's oldest civilizations and a huge variety of cuisines."
+        ],
+        Singapore: [
+            "It is known for its gardens, hawker centres, and efficient public transit.",
+            "Singapore is a city-state with one of the busiest ports in the world."
+        ],
+        China: [
+            "It is home to the Great Wall and one of the world's oldest continuous civilizations.",
+            "China has more than 1,000 UNESCO World Heritage sites across its territory."
+        ],
+        Japan: [
+            "It has a long tradition of seasonal festivals and bullet trains.",
+            "Japan blends ancient temples, modern cities, and volcanic landscapes."
+        ],
+        "South Korea": [
+            "Seoul blends fast-paced innovation with centuries-old palaces.",
+            "South Korea is famous worldwide for K-pop, film, and design."
+        ],
+        Australia: [
+            "It is the only country that is also a continent.",
+            "Australia has coral reefs, rainforests, deserts, and alpine regions all in one country."
+        ],
+        "New Zealand": [
+            "It has more sheep than people and dramatic alpine scenery.",
+            "New Zealand is known for its fjords, mountains, and strong outdoor culture."
+        ]
+    },
+    es: {
+        "United States": ["Tiene el primer parque nacional del mundo: Yellowstone."],
+        Mexico: ["Su capital es una de las ciudades más antiguas de América."],
+        Brazil: ["Es hogar de la Amazonia y de una costa inmensa en Sudamérica."],
+        "United Kingdom": ["Está formado por Inglaterra, Escocia, Gales e Irlanda del Norte."],
+        France: ["Es uno de los destinos más visitados del mundo por su arte y gastronomía."],
+        Egypt: ["El río Nilo ha marcado su civilización durante miles de años."],
+        "United Arab Emirates": ["Dubái y Abu Dabi forman parte de una federación de siete emiratos."],
+        India: ["Es la cuna del yoga y tiene una enorme diversidad lingüística y cultural."],
+        Singapore: ["Es una ciudad-estado conocida por su eficiencia y sus centros gastronómicos."],
+        China: ["Tiene una de las civilizaciones continuas más antiguas del mundo."],
+        Japan: ["Combina templos antiguos con ciudades ultramodernas."],
+        "South Korea": ["Corea del Sur es famosa por su tecnología, cine y música pop."],
+        Australia: ["Es el único país que también ocupa un continente completo."],
+        "New Zealand": ["Es conocida por sus fiordos, montañas y paisajes alpinos." ]
+    },
+    fr: {
+        "United States": ["Le pays abrite le premier parc national du monde : Yellowstone."],
+        Mexico: ["Sa capitale est l'une des plus anciennes villes des Amériques."],
+        Brazil: ["Le Brésil abrite l'Amazonie et une très longue façade maritime."],
+        "United Kingdom": ["Le Royaume-Uni rassemble l'Angleterre, l'Écosse, le pays de Galles et l'Irlande du Nord."],
+        France: ["La France est réputée pour ses musées, sa cuisine et son patrimoine."],
+        Egypt: ["Le Nil a façonné sa civilisation depuis des millénaires."],
+        "United Arab Emirates": ["Dubaï et Abou Dabi font partie d'une fédération de sept émirats."],
+        India: ["L'Inde est le berceau du yoga et possède une grande diversité culturelle."],
+        Singapore: ["Singapour est une cité-État connue pour son efficacité et ses hawker centres."],
+        China: ["La Chine possède l'une des plus anciennes civilisations continues."],
+        Japan: ["Le Japon mêle temples anciens, villes modernes et paysages volcaniques."],
+        "South Korea": ["La Corée du Sud est mondialement connue pour la K-pop et le design."],
+        Australia: ["L'Australie est le seul pays qui occupe aussi un continent entier."],
+        "New Zealand": ["La Nouvelle-Zélande est connue pour ses fjords et ses montagnes." ]
+    },
+    hi: {
+        "United States": ["यहाँ दुनिया का पहला राष्ट्रीय उद्यान येलोस्टोन स्थित है।"],
+        Mexico: ["इसकी राजधानी अमेरिका की सबसे प्राचीन शहरों में से एक है।"],
+        Brazil: ["यह अमेज़न वर्षावन और लंबी तटीय रेखा के लिए प्रसिद्ध है।"],
+        "United Kingdom": ["यह चार देशों से मिलकर बना है: इंग्लैंड, स्कॉटलैंड, वेल्स और उत्तरी आयरलैंड।"],
+        France: ["फ्रांस कला, संग्रहालयों और भोजन संस्कृति के लिए प्रसिद्ध है।"],
+        Egypt: ["नाइल नदी ने इसकी सभ्यता को हजारों वर्षों तक आकार दिया है।"],
+        "United Arab Emirates": ["दुबई और अबू धाबी सात अमीरात के संघ का हिस्सा हैं।"],
+        India: ["भारत योग की जन्मभूमि है और भाषाई विविधता के लिए जाना जाता है।"],
+        Singapore: ["सिंगापुर एक शहर-देश है जो कुशल सार्वजनिक व्यवस्था के लिए प्रसिद्ध है।"],
+        China: ["चीन दुनिया की सबसे प्राचीन सतत सभ्यताओं में से एक है।"],
+        Japan: ["जापान में प्राचीन मंदिर और आधुनिक शहर साथ-साथ दिखते हैं।"],
+        "South Korea": ["दक्षिण कोरिया के-पॉप, फ़िल्म और तकनीक के लिए विश्वभर में प्रसिद्ध है।"],
+        Australia: ["ऑस्ट्रेलिया एकमात्र देश है जो स्वयं एक महाद्वीप भी है।"],
+        "New Zealand": ["न्यूज़ीलैंड अपने पर्वत, फियोर्ड और प्राकृतिक सौंदर्य के लिए प्रसिद्ध है।" ]
+    },
+    ja: {
+        "United States": ["世界初の国立公園イエローストーンがあります。"],
+        Mexico: ["首都はアメリカ大陸で最も古い都市の一つです。"],
+        Brazil: ["アマゾン熱帯雨林と長い海岸線で知られています。"],
+        "United Kingdom": ["イングランド、スコットランド、ウェールズ、北アイルランドで構成されます。"],
+        France: ["芸術・食文化・歴史的建築で世界的に有名です。"],
+        Egypt: ["ナイル川が数千年にわたり文明を支えてきました。"],
+        "United Arab Emirates": ["ドバイとアブダビは7つの首長国からなる連邦の一部です。"],
+        India: ["ヨガ発祥の地で、多様な言語と文化を持ちます。"],
+        Singapore: ["効率的な公共交通とホーカー文化で知られる都市国家です。"],
+        China: ["世界最古級の連続した文明の一つを持つ国です。"],
+        Japan: ["季節の祭りと新幹線文化で知られています。"],
+        "South Korea": ["韓国はK-POP、映画、デザインで世界的に注目されています。"],
+        Australia: ["国土全体が一つの大陸でもある唯一の国です。"],
+        "New Zealand": ["フィヨルドと山岳景観で有名です。" ]
+    },
+    ko: {
+        "United States": ["세계 최초의 국립공원인 옐로스톤이 있습니다."],
+        Mexico: ["수도는 아메리카 대륙에서 가장 오래된 도시 중 하나입니다."],
+        Brazil: ["아마존 열대우림과 긴 해안선으로 유명합니다."],
+        "United Kingdom": ["영국은 잉글랜드, 스코틀랜드, 웨일스, 북아일랜드로 구성됩니다."],
+        France: ["프랑스는 예술, 미식, 역사적 건축물로 유명합니다."],
+        Egypt: ["나일강은 수천 년 동안 이집트 문명을 형성해 왔습니다."],
+        "United Arab Emirates": ["두바이와 아부다비는 7개 토후국 연방의 일부입니다."],
+        India: ["인도는 요가의 발상지이며 다양한 언어와 문화를 지니고 있습니다."],
+        Singapore: ["싱가포르는 효율적인 도시 운영으로 알려진 도시 국가입니다."],
+        China: ["중국은 세계에서 가장 오래 이어진 문명 중 하나를 보유하고 있습니다."],
+        Japan: ["일본은 계절 축제와 고속철도 문화로 잘 알려져 있습니다."],
+        "South Korea": ["한국은 K-팝, 영화, 디자인으로 세계적인 인기를 얻고 있습니다."],
+        Australia: ["호주는 국가이면서 동시에 하나의 대륙인 유일한 나라입니다."],
+        "New Zealand": ["뉴질랜드는 피오르드와 산악 풍경으로 유명합니다." ]
+    }
 };
 
 const languageLabels = {
@@ -673,6 +838,7 @@ let dateTimeLoadInProgress = false;
 let selectedTriviaCity = "";
 let selectedTriviaCountry = "";
 let selectedTriviaText = "";
+let selectedTriviaLanguage = "";
 const newsHeadlineCache = new Map();
 const loadingNewsCountries = new Set();
 
@@ -746,18 +912,29 @@ function getCountryName(city) {
     return cityCountries[city] || "";
 }
 
+function getLocalizedCountryName(countryName) {
+    return localizedCountryNames[currentLanguage]?.[countryName] || countryName;
+}
+
 function getCountryTrivia(city) {
     const countryName = getCountryName(city);
-    const facts = countryTriviaFacts[countryName] || [];
+    const factsByLanguage = countryTriviaFactsByLanguage[currentLanguage] || countryTriviaFactsByLanguage.en;
+    const facts = factsByLanguage[countryName] || countryTriviaFactsByLanguage.en[countryName] || [];
 
     if (facts.length === 0) {
         selectedTriviaCity = city;
         selectedTriviaCountry = countryName;
         selectedTriviaText = "";
+        selectedTriviaLanguage = currentLanguage;
         return "";
     }
 
-    if (city === selectedTriviaCity && countryName === selectedTriviaCountry && selectedTriviaText) {
+    if (
+        city === selectedTriviaCity
+        && countryName === selectedTriviaCountry
+        && currentLanguage === selectedTriviaLanguage
+        && selectedTriviaText
+    ) {
         return selectedTriviaText;
     }
 
@@ -767,6 +944,7 @@ function getCountryTrivia(city) {
         : facts[0];
     selectedTriviaCity = city;
     selectedTriviaCountry = countryName;
+    selectedTriviaLanguage = currentLanguage;
 
     return selectedTriviaText;
 }
@@ -788,6 +966,7 @@ function renderLanguageOptions() {
 
 function applyLanguage(language) {
     currentLanguage = translations[language] ? language : "en";
+    selectedTriviaText = "";
     document.documentElement.lang = currentLanguage;
     renderLanguageOptions();
 
@@ -1224,15 +1403,16 @@ function renderFocusTrivia(city) {
     }
 
     const countryName = getCountryName(city);
+    const localizedCountryName = getLocalizedCountryName(countryName);
     const countryTrivia = getCountryTrivia(city);
     const fallback = translate("countryTriviaFallback");
 
-    focusTriviaCountryElement.textContent = countryName || fallback;
+    focusTriviaCountryElement.textContent = localizedCountryName || fallback;
     focusTriviaFactElement.textContent = countryTrivia || fallback;
-    renderFocusNews(countryName);
+    renderFocusNews(countryName, localizedCountryName);
 }
 
-function renderFocusNews(countryName) {
+function renderFocusNews(countryName, localizedCountryName = getLocalizedCountryName(countryName)) {
     if (!focusNewsStatusElement || !focusNewsHeadlineElement) {
         return;
     }
@@ -1243,38 +1423,43 @@ function renderFocusNews(countryName) {
         return;
     }
 
-    focusNewsStatusElement.textContent = translate("localNewsStatus", { country: countryName });
+    const displayCountry = localizedCountryName || countryName;
+    const cacheKey = `${countryName}|${currentLanguage}`;
 
-    if (newsHeadlineCache.has(countryName)) {
-        const headline = newsHeadlineCache.get(countryName);
+    focusNewsStatusElement.textContent = translate("localNewsStatus", { country: displayCountry });
+
+    if (newsHeadlineCache.has(cacheKey)) {
+        const headline = newsHeadlineCache.get(cacheKey);
         focusNewsHeadlineElement.textContent = headline || translate("localNewsUnavailable");
         return;
     }
 
-    focusNewsHeadlineElement.textContent = translate("localNewsLoading", { country: countryName });
-    fetchLatestHeadlineForCountry(countryName);
+    focusNewsHeadlineElement.textContent = translate("localNewsLoading", { country: displayCountry });
+    fetchLatestHeadlineForCountry(countryName, displayCountry, cacheKey);
 }
 
-async function fetchLatestHeadlineForCountry(countryName) {
-    if (!countryName || loadingNewsCountries.has(countryName)) {
+async function fetchLatestHeadlineForCountry(countryName, localizedQueryText, cacheKey) {
+    if (!countryName || !cacheKey || loadingNewsCountries.has(cacheKey)) {
         return;
     }
 
-    loadingNewsCountries.add(countryName);
+    loadingNewsCountries.add(cacheKey);
 
     try {
-        const response = await fetch(`/api/news?country=${encodeURIComponent(countryName)}`);
+        const response = await fetch(
+            `/api/news?country=${encodeURIComponent(countryName)}&lang=${encodeURIComponent(currentLanguage)}&query=${encodeURIComponent(localizedQueryText || countryName)}`
+        );
         if (!response.ok) {
             throw new Error(`HTTP ${response.status}`);
         }
 
         const payload = await response.json();
         const headline = typeof payload.headline === "string" ? payload.headline.trim() : "";
-        newsHeadlineCache.set(countryName, headline);
+        newsHeadlineCache.set(cacheKey, headline);
     } catch (error) {
-        newsHeadlineCache.set(countryName, "");
+        newsHeadlineCache.set(cacheKey, "");
     } finally {
-        loadingNewsCountries.delete(countryName);
+        loadingNewsCountries.delete(cacheKey);
         const focusedCountry = getCountryName(selectedCity);
         if (focusedCountry === countryName) {
             renderFocusNews(countryName);

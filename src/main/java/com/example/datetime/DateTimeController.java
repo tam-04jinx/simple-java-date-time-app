@@ -46,6 +46,22 @@ public class DateTimeController {
             Map.entry("Australia", "AU"),
             Map.entry("New Zealand", "NZ")
     );
+            private static final Map<String, String> NEWS_LANGUAGE_CODES = Map.of(
+                "en", "en",
+                "es", "es",
+                "fr", "fr",
+                "hi", "hi",
+                "ja", "ja",
+                "ko", "ko"
+            );
+            private static final Map<String, String> NEWS_HL_VALUES = Map.of(
+                "en", "en-US",
+                "es", "es-419",
+                "fr", "fr",
+                "hi", "hi",
+                "ja", "ja",
+                "ko", "ko"
+            );
     private static final Pattern ITEM_BLOCK_PATTERN = Pattern.compile("<item>(.*?)</item>", Pattern.DOTALL);
     private static final Pattern TITLE_CDATA_PATTERN = Pattern.compile("<title><!\\[CDATA\\[(.*?)]]></title>", Pattern.DOTALL);
     private static final Pattern TITLE_PATTERN = Pattern.compile("<title>(.*?)</title>", Pattern.DOTALL);
@@ -62,12 +78,12 @@ public class DateTimeController {
             .followRedirects(HttpClient.Redirect.NORMAL)
             .build();
 
-        return url -> {
+        return (url, acceptLanguage) -> {
             HttpRequest request = HttpRequest.newBuilder(URI.create(url))
                     .timeout(Duration.ofSeconds(3))
                 .header("User-Agent", "Mozilla/5.0")
                     .header("Accept", "application/rss+xml, application/xml;q=0.9, */*;q=0.8")
-                .header("Accept-Language", "en-US,en;q=0.9")
+                .header("Accept-Language", acceptLanguage + ",en;q=0.8")
                     .GET()
                     .build();
 
@@ -124,28 +140,45 @@ public class DateTimeController {
     }
 
     @GetMapping("/api/news")
-    public NewsHeadlineResponse getCountryNews(@RequestParam(defaultValue = "") String country) {
+    public NewsHeadlineResponse getCountryNews(
+            @RequestParam(defaultValue = "") String country,
+            @RequestParam(defaultValue = "en") String lang,
+            @RequestParam(defaultValue = "") String query
+    ) {
         if (country == null || country.isBlank()) {
             return new NewsHeadlineResponse("", "", true);
         }
 
         String normalizedCountry = country.trim();
-        String headline = fetchLatestCountryHeadline(normalizedCountry);
+        String headline = fetchLatestCountryHeadline(normalizedCountry, lang, query);
         return new NewsHeadlineResponse(normalizedCountry, headline, headline.isBlank());
     }
 
-    private String fetchLatestCountryHeadline(String country) {
+    private String fetchLatestCountryHeadline(String country, String language, String queryText) {
         String region = COUNTRY_NEWS_REGIONS.getOrDefault(country, "US");
-        String query = URLEncoder.encode(country, StandardCharsets.UTF_8);
+        String normalizedLanguage = normalizeNewsLanguage(language);
+        String hl = NEWS_HL_VALUES.getOrDefault(normalizedLanguage, "en-US");
+        String ceidLanguage = NEWS_LANGUAGE_CODES.getOrDefault(normalizedLanguage, "en");
+        String searchQuery = (queryText == null || queryText.isBlank()) ? country : queryText.trim();
+        String query = URLEncoder.encode(searchQuery, StandardCharsets.UTF_8);
         String feedUrl = "https://news.google.com/rss/search?q=" + query
-                + "&hl=en-US&gl=" + region + "&ceid=" + region + ":en";
+                + "&hl=" + hl + "&gl=" + region + "&ceid=" + region + ":" + ceidLanguage;
 
         try {
-            String rss = newsRssFetcher.fetch(feedUrl);
+            String rss = newsRssFetcher.fetch(feedUrl, hl);
             return extractFirstHeadline(rss);
         } catch (Exception exception) {
             return "";
         }
+    }
+
+    private String normalizeNewsLanguage(String language) {
+        if (language == null || language.isBlank()) {
+            return "en";
+        }
+
+        String normalized = language.trim().toLowerCase();
+        return NEWS_LANGUAGE_CODES.containsKey(normalized) ? normalized : "en";
     }
 
     private String extractFirstHeadline(String rss) {
@@ -324,6 +357,6 @@ public class DateTimeController {
 
     @FunctionalInterface
     interface NewsRssFetcher {
-        String fetch(String url) throws Exception;
+        String fetch(String url, String acceptLanguage) throws Exception;
     }
 }
